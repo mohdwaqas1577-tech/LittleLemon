@@ -17,9 +17,7 @@ class MainActivity : ComponentActivity() {
             LittleLemonTheme {
                 val navController = rememberNavController()
                 NavHost(navController = navController, startDestination = Home.route) {
-                    composable(Home.route) {
-                        HomeScreen(navController)
-                    }
+                    composable(Home.route) { HomeScreen(navController) }
                     composable(
                         DishDetails.route + "/{${DishDetails.argDishId}}",
                         arguments = listOf(navArgument(DishDetails.argDishId) { type = NavType.IntType })
@@ -27,6 +25,9 @@ class MainActivity : ComponentActivity() {
                         val id = requireNotNull(it.arguments?.getInt(DishDetails.argDishId)) { "Dish id is null" }
                         DishDetails(id)
                     }
+                    composable(Reservation.route) { ReservationScreen(navController) }
+                    composable(Customer.route) { CustomerScreen(navController) }
+                    composable(Payment.route) { PaymentScreen(navController) }
                 }
             }
         }

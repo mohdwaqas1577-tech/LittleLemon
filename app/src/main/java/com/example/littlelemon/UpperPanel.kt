@@ -1,18 +1,17 @@
 package com.example.littlelemon
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.Button
-import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -20,47 +19,28 @@ import androidx.compose.ui.unit.sp
 fun UpperPanel(onOrderClick: () -> Unit = {}) {
     Column(
         modifier = Modifier
-            .padding(start = 12.dp, end = 12.dp, top = 16.dp, bottom = 16.dp)
+            .fillMaxWidth()
+            .background(LemonGreen)
+            .padding(12.dp)
     ) {
-        Text(
-            text = stringResource(id = R.string.title),
-            fontSize = 40.sp,
-            fontWeight = FontWeight.Bold,
-        )
-        Text(
-            text = stringResource(id = R.string.location),
-            fontSize = 24.sp,
-        )
+        BrandTitle()
         Row(
             horizontalArrangement = Arrangement.SpaceBetween,
-            modifier = Modifier
-                .padding(top = 20.dp)
+            modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp)
         ) {
             Text(
                 text = stringResource(id = R.string.description),
-                style = MaterialTheme.typography.body1,
-                modifier = Modifier
-                    .padding(bottom = 28.dp, end = 20.dp)
-                    .fillMaxWidth(0.6f)
+                color = Color.White,
+                fontSize = 16.sp,
+                modifier = Modifier.fillMaxWidth(0.6f)
             )
             Image(
                 painter = painterResource(id = R.drawable.upperpanelimage),
                 contentDescription = "Upper Panel Image",
-                modifier = Modifier.clip(RoundedCornerShape(10.dp))
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.size(120.dp).clip(RoundedCornerShape(12.dp))
             )
         }
-        Button(
-            onClick = onOrderClick
-        ) {
-            Text(
-                text = stringResource(id = R.string.order_button_text)
-            )
-        }
+        YellowButton("Reserve a table", onClick = onOrderClick)
     }
-}
-
-@Preview(showBackground = true)
-@Composable
-fun UpperPanelPreview() {
-    UpperPanel()
 }
