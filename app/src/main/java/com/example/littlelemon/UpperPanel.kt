@@ -17,7 +17,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun UpperPanel() {
+fun UpperPanel(onOrderClick: () -> Unit = {}) {
     Column(
         modifier = Modifier
             .padding(start = 12.dp, end = 12.dp, top = 16.dp, bottom = 16.dp)
@@ -50,7 +50,7 @@ fun UpperPanel() {
             )
         }
         Button(
-            onClick = { }
+            onClick = onOrderClick
         ) {
             Text(
                 text = stringResource(id = R.string.order_button_text)
