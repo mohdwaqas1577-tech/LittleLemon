@@ -56,6 +56,7 @@ fun DishDetails(id: Int) {
             Counter { quantity = it }
             Button(
                 onClick = { Toast.makeText(context, "Added $quantity x ${dish.name} to cart", Toast.LENGTH_SHORT).show() },
+                colors = androidx.compose.material.ButtonDefaults.buttonColors(backgroundColor = LemonYellow, contentColor = androidx.compose.ui.graphics.Color.Black),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(text = "Add to cart")
@@ -80,7 +81,7 @@ fun Counter(onChange: (Int) -> Unit = {}) {
             }
         ) {
             Text(
-                text = "-",
+                text = "-", color = LemonGreen,
                 style = MaterialTheme.typography.h2
             )
         }
@@ -96,7 +97,7 @@ fun Counter(onChange: (Int) -> Unit = {}) {
             }
         ) {
             Text(
-                text = "+",
+                text = "+", color = LemonGreen,
                 style = MaterialTheme.typography.h2
             )
         }
