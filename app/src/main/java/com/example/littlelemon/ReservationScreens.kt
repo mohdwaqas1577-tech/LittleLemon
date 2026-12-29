@@ -155,6 +155,7 @@ fun ReservationScreen(navController: NavHostController) {
     var seating by rememberSaveable { mutableStateOf("Standard") }
 
     FormScreen("Find a table for any occasion") {
+        PhotoRow()
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             SelectBox(if (date.isEmpty()) "Date" else date, Modifier.weight(1f)) {
                 val now = Calendar.getInstance()

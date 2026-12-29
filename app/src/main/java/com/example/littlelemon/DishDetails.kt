@@ -11,6 +11,8 @@ import androidx.compose.material.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import android.widget.Toast
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -19,6 +21,8 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun DishDetails(id: Int) {
     val dish = requireNotNull(DishRepository.getDish(id))
+    val context = LocalContext.current
+    var quantity by remember { mutableStateOf(1) }
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -49,9 +53,9 @@ fun DishDetails(id: Int) {
                 text = "$${dish.price}",
                 style = MaterialTheme.typography.body2
             )
-            Counter()
+            Counter { quantity = it }
             Button(
-                onClick = { },
+                onClick = { Toast.makeText(context, "Added $quantity x ${dish.name} to cart", Toast.LENGTH_SHORT).show() },
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(text = "Add to cart")
@@ -61,7 +65,7 @@ fun DishDetails(id: Int) {
 }
 
 @Composable
-fun Counter() {
+fun Counter(onChange: (Int) -> Unit = {}) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.fillMaxWidth(),
@@ -72,6 +76,7 @@ fun Counter() {
         TextButton(
             onClick = {
                 if (counter > 1) counter--
+                onChange(counter)
             }
         ) {
             Text(
@@ -87,6 +92,7 @@ fun Counter() {
         TextButton(
             onClick = {
                 counter++
+                onChange(counter)
             }
         ) {
             Text(
